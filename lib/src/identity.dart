@@ -26,6 +26,9 @@ final class PeerIntroduction {
 
   static const String _prefix = 'nu0:';
 
+  String toWire() =>
+      'nu0:${jsonEncode({'n': displayName, 'a': avatarHash, 'r': revision, 't': issuedAt.millisecondsSinceEpoch ~/ 1000, 's': signingKeyB64.replaceAll('=', ''), 'e': encryptionKeyB64.replaceAll('=', ''), 'x': signatureB64.replaceAll('=', '')})}';
+
   static PeerIntroduction parse(String raw) {
     final trimmed = raw.trim();
     if (!trimmed.startsWith(_prefix)) {
