@@ -1,0 +1,15 @@
+{
+  "intro": "nu0:{\"n\":\"Alice\",\"a\":null,\"r\":1,\"t\":1767225600,\"s\":\"xJsQ4JNHevQV5KqXKEvr2+/LOoYv+1jY17KfLpMk1qU\",\"e\":\"DDXJPceSUruxOfI/pIReaRxh5nT25TPyRUSMsBkSYl0\",\"x\":\"jMp18WDIAujRDYEVgmJldJWvPHsZaMYK5BKOqvVXvNQtmJr8qVcvG1iKNhVSQyvLgN3TOuvdqVofGWTpnBvODQ\"}",
+  "op": "nuop0:{\"type\":\"nu.op/0\",\"from\":\"xJsQ4JNHevQV5KqXKEvr2+/LOoYv+1jY17KfLpMk1qU=\",\"to\":\"mvwEd4xhbMrbqHZYeb3PZXwKekHR3mt+1lO8BKG29N4=\",\"parent\":null,\"html\":\"<html><body>こんにちは</body></html>\",\"issued_at\":\"2026-01-01T00:00:00.000Z\",\"signature\":\"P9ooxaHMipSwTqrJMfcz7TCE0QDjdECFc+GAb71Rz6yQ6MekSlJTEVp/M7MeLkz3Exoxb4u9CYHeP0rbRCrPBg==\"}",
+  "root": "h9erL+Ro8pxya95k7ddvPY16kE1PBzO7/G2dovgg3sg=",
+  "events": [
+    {
+      "wire": "nuappend1:{\"type\":\"nu.append/1\",\"root\":\"h9erL+Ro8pxya95k7ddvPY16kE1PBzO7/G2dovgg3sg=\",\"stream\":\"messages\",\"from\":\"xJsQ4JNHevQV5KqXKEvr2+/LOoYv+1jY17KfLpMk1qU=\",\"to\":\"mvwEd4xhbMrbqHZYeb3PZXwKekHR3mt+1lO8BKG29N4=\",\"seq\":1,\"prev\":null,\"seen\":null,\"body\":{\"text\":\"一行目\\n\\\"nu\\\"\"},\"attachments\":[],\"issued_at\":\"2026-01-01T00:00:00.000Z\",\"signature\":\"M8gtAr4Vo52RaRYz7VyvBqPwuiu4huIfkEHcisZ7lFQQqMr0iZZKRKjaT/ChCiPGmgmFwyLNYwGJ8QJr8g6LBg==\"}",
+      "id": "D0NwuRSe7EvqOwXuqmuPzaSpy4YPqYuSYV499qfmAl8="
+    },
+    {
+      "wire": "nuappend1:{\"type\":\"nu.append/1\",\"root\":\"h9erL+Ro8pxya95k7ddvPY16kE1PBzO7/G2dovgg3sg=\",\"stream\":\"messages\",\"from\":\"xJsQ4JNHevQV5KqXKEvr2+/LOoYv+1jY17KfLpMk1qU=\",\"to\":\"mvwEd4xhbMrbqHZYeb3PZXwKekHR3mt+1lO8BKG29N4=\",\"seq\":2,\"prev\":\"D0NwuRSe7EvqOwXuqmuPzaSpy4YPqYuSYV499qfmAl8=\",\"seen\":null,\"body\":{\"text\":\"次の行\"},\"attachments\":[],\"issued_at\":\"2026-01-01T00:00:00.000Z\",\"signature\":\"m4v1w8S/a5NCXV/y9fKMJiCpsxdE8OnGSBqVFy7V1ScYmyCzaBkd4pk6oYAO01I2IHGCxnW2EJUul86UbMkYDA==\"}",
+      "id": "Lx3clAruXlmynbUPJd6z0UjuPrdKbRTeLMf1sOnoPyU="
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+name: nu_protocol
+description: Standalone reference codecs for nu documents, identity and encrypted envelopes.
+version: 0.1.0-dev
+publish_to: none
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+dependencies:
+  cryptography: ^2.9.0
+dev_dependencies:
+  test: ^1.29.0
