@@ -1,5 +1,7 @@
 # nu Protocol Core 草案
 
+[English](SPEC.en.md) · [テストデータ](vectors/core.json)
+
 ## 共通表現
 
 文字列を UTF-8 で符号化する。署名対象は下記の順にフィールドを並べた空白なしの JSON。文字列は Dart の jsonEncode と同じエスケープで、Unicode 正規化をしない。null は省略しない。日時は UTC の ISO 8601 形式で秒の小数部は3桁、マイクロ秒の端数があるとき6桁、末尾は Z。バイナリは特記しない限り標準 Base64（パディングあり）。
@@ -15,6 +17,8 @@
 ## nuop0: 文書
 
 type（nu.op/0）、from、to、parent、html、issued_at の順で署名し、末尾に signature を加える。from と to は署名公開鍵。parent は親の文書 ID、初版は null。html は HTML 全文または下記の追記文字列。HTML は信頼されない入力として扱い、署名検証はスクリプト実行の許可を意味しない。
+
+推奨: クライアントは、受け取った HTML を、外部と通信できず、端末の機能や他の会話のデータに触れない環境で開く。この隔離は HTML の内容に依存させず、表示する側で行う。
 
 ## nuappend1: 追記
 

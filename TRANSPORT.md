@@ -1,6 +1,6 @@
 # Peer transport • draft
 
-All examples below use the [core encoding](SPEC.md). A signing key identifies a peer. A separate X25519 key addresses an encrypted envelope. Peers must bind both public keys to a verified profile before exchanging private content. A transport address, display name or valid self-signature alone does not establish trust.
+All examples below use the [core encoding](SPEC.en.md). A signing key identifies a peer. A separate X25519 key addresses an encrypted envelope. Peers must bind both public keys to a verified profile before exchanging private content. A transport address, display name or valid self-signature alone does not establish trust.
 
 ## Friend requests
 

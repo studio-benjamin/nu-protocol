@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nu · A sky for two</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:850px;padding:clamp(16px,4vw,38px);background:#fbf8f0;color:#213d42;font:16px/1.6 system-ui,sans-serif;text-align:center}
+header,.pair,.options{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header b{font:italic bold 38px/1 Georgia;letter-spacing:-3px}
+h1{font:normal clamp(26px,5vw,43px)/1.4 Georgia,"Hiragino Mincho ProN",serif;margin:24px 0 5px}
+p{margin:0 auto 18px;text-wrap:balance}
+button{font:inherit;cursor:pointer;border:1px solid #a4b4af;background:transparent;color:inherit;padding:8px 15px;min-height:44px;border-radius:30px}
+button:focus-visible{outline:3px solid #a85236;outline-offset:3px}
+header button{border:0;text-decoration:underline}
+figure{margin:0;flex:1;min-width:0}
+svg{width:100%;display:block;border-radius:50% 50% 8px 8px / 30% 30% 8px 8px}
+figcaption{font-size:14px;margin-top:8px}
+.options{justify-content:center;flex-wrap:wrap;gap:7px;margin:16px 0 12px}
+.options button[aria-pressed=true]{background:#ffe2a3;border-color:#8b5c24}
+#send{color:white;background:#204b4c;padding:10px 28px;min-width:180px;border:none}
+#send:disabled{background:#697b7a;cursor:default}
+footer{margin:24px auto 0;font-size:13px;color:#52686a}
+#reset{font-size:14px;border:0;text-decoration:underline}
+[hidden]{display:none}
+@media(max-width:450px){body{font-size:15px}.pair{gap:8px}.options button{padding:7px 12px}figcaption{font-size:12px}h1{margin-top:15px}}
+</style>
+<header><b>nu</b><button id="lang"></button></header>
+<main>
+<h1 id="title"></h1>
+<p id="hint" aria-live="polite"></p>
+<div class="pair"><figure id="left"></figure><figure id="right"></figure></div>
+<div class="options" id="choices"></div>
+<button id="send"></button>
+<button id="reset"></button>
+</main>
+<footer id="note"></footer>
+<script>
+const el=id=>document.getElementById(id);
+let ja=navigator.language.startsWith('ja'), weather=-1, step=0, extra=false;
+const t=(en,jp)=>ja?jp:en;
+function sky(w,added,id){
+ const colors=[['#8fc8dc','#fff0bd'],['#9eafbf','#ffe3c8'],['#526f8b','#b2cdd0'],['#acd5da','#fbe0bf']][w<0?3:w];
+ const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="#fffaf0" opacity=".78"><path d="M0 30 Q-4 9 19 11 C25 -16 62 -12 66 9 Q95 4 98 30Z"/></g>`;
+ let art=w===0?'<circle cx="187" cy="74" r="34" fill="#ffcc51"/>':cloud(43,64,1.05)+cloud(152,98,.7);
+ if(w===2)for(let i=0;i<53;i++){
+   const x=(i*73)%264,y=25+(i*47)%184;
+   art+=`<path d="M${x} ${y}l-3 8" stroke="#ecfaff" stroke-width="1.6" opacity=".72"/>`;
+ }
+ const reply=[
+ '<path d="M128 207Q162 163 171 88" fill="none" stroke="#534b41"/><path d="M171 43l23 20-23 33-20-33Z" fill="#dd5945"/><path d="M171 43V96L151 63Z" fill="#ffb660"/>',
+ '<path d="M19 151a111 111 0 0 1 222 0" fill="none" stroke="#e88768" stroke-width="9"/><path d="M28 151a102 102 0 0 1 204 0" fill="none" stroke="#ffdc83" stroke-width="9"/><path d="M37 151a93 93 0 0 1 186 0" fill="none" stroke="#85bba1" stroke-width="9"/>',
+ '<path d="M130 111v99q0 15-10 8" fill="none" stroke="#433a39" stroke-width="4" stroke-linecap="round"/><path d="M52 164Q60 117 130 115Q196 115 208 164Q190 153 171 164Q151 153 130 164Q110 153 89 164Q72 153 52 164" fill="#e45438"/><path d="M89 164Q93 130 130 115Q165 129 171 164Q151 153 130 164Q110 153 89 164" fill="#ff8960"/>'
+ ];
+ return `<svg viewBox="0 0 260 250" aria-hidden="true"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient></defs>
+ <path fill="url(#${id})" d="M0 0h260v250H0z"/>${art}
+ <path fill="#729997" d="M0 157Q54 163 121 197Q200 142 260 150V250H0Z"/>
+ <path fill="#396664" d="M0 177Q92 177 260 233V250H0Z"/>
+ <path fill="#224c4c" d="M0 235Q129 209 260 185V250H0Z"/>
+ <g fill="#24373e"><circle cx="104" cy="184" r="9"/><path d="M94 214Q94 191 104 191Q114 191 115 214Z"/><circle cx="154" cy="181" r="10"/><path d="M142 214Q143 189 154 189Q166 189 166 214Z"/></g>
+ ${added?reply[w]:''}</svg>`;
+}
+function render(){
+ document.documentElement.lang=ja?'ja':'en';
+ el('lang').textContent=ja?'English':'日本語';
+ const names=ja?['晴れ','曇り','雨']:['Sun','Clouds','Rain'];
+ const gifts=ja?['凧を揚げる','虹を描く','傘を描く']:['Fly a kite','Draw a rainbow','Draw an umbrella'];
+ const draft=step===0?weather>=0:step===1&&extra;
+ el('title').textContent=[t('How was your day?','今日はどうだった？'),t('What would you add?','何を描き足そう？'),t('A sky for two','ふたりの空')][step];
+ el('hint').textContent=step===0?t('Aki sent you a sky. Reply as Yū by choosing the weather.','アキから空が届きました。ユウになって、天気で返事をしてみよう。'):step===1?t('Now you’re Aki. Add something to the sky Yū sent back.','今度はアキの番。ユウが返してくれた空に、ひとつ描き足そう。'):t('Two replies, one page. You shaped the mood together.','ふたりの返事が、一枚の風景になりました。');
+ for(const [i,key] of ['left','right'].entries()){
+  const w=i===1||step>0?weather:-1, added=step===2||(step===1&&i===0&&extra);
+  const label=(i?t('Yū','ユウ'):t('Aki','アキ'))+(draft&&i===1-step?t(' · Draft','・下書き'):'');
+  el(key).innerHTML=sky(w,added,key+'sky')+'<figcaption>'+label+'</figcaption>';
+  el(key).setAttribute('aria-label',label+' '+(names[w]||t('Sky','空'))+(added?' '+gifts[w]:''));
+ }
+ const choices=el('choices');
+ if(choices.dataset.key!==step+'-'+ja){
+  choices.dataset.key=step+'-'+ja;choices.replaceChildren();
+  (step===0?names:step===1?[gifts[weather]]:[]).forEach((name,i)=>{
+   const button=document.createElement('button');button.textContent=name;
+   button.onclick=()=>{if(step===0)weather=i;else extra=!extra;render()};
+   choices.append(button);
+  });
+ }
+ Array.from(choices.children).forEach((b,i)=>b.setAttribute('aria-pressed',step===0?weather===i:extra));
+ el('send').disabled=!draft&&step!==2;
+ el('send').textContent=step===2?t('Try again','もう一度'):step===0?t('Send to Aki','アキに送る'):t('Send to Yū','ユウに送る');
+ el('reset').hidden=step===2;el('reset').textContent=t('Reset','最初から');
+ el('note').textContent=t('Local concept demo · Both views run on this device. Nothing is sent over the network.','体験用の試作です。両方の画面がこの端末で動き、外部には送信しません。');
+}
+function reset(){step=0;weather=-1;extra=false;render()}
+el('lang').onclick=()=>{ja=!ja;render()};
+el('reset').onclick=reset;
+el('send').onclick=()=>{if(step===2)return reset();step++;render();if(step===1)el('choices').firstChild.focus()};
+render();
+</script>
+</html>
